@@ -1,0 +1,30 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>觅巷寻踪 – LibreOffice</title><link>https://mixiang.tech/tags/libreoffice/</link><description>Recent content in LibreOffice on 觅巷寻踪</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Thu, 19 Nov 2026 17:43:20 +0000</lastBuildDate><atom:link href="https://mixiang.tech/tags/libreoffice/index.xml" rel="self" type="application/rss+xml"/><item><title>修复LibreOffice UI显示和中文配置问题</title><link>https://mixiang.tech/posts/2026-11-19-17/</link><pubDate>Thu, 19 Nov 2026 17:43:20 +0000</pubDate><guid>https://mixiang.tech/posts/2026-11-19-17/</guid><description>
+&lt;h2 data-hextra-search-id="问题一"&gt;问题一&lt;span class="hx:absolute hx:-mt-20" id="问题一"&gt;&lt;/span&gt;
+&lt;a href="#%e9%97%ae%e9%a2%98%e4%b8%80" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id="问题描述"&gt;问题描述&lt;span class="hx:absolute hx:-mt-20" id="问题描述"&gt;&lt;/span&gt;
+&lt;a href="#%e9%97%ae%e9%a2%98%e6%8f%8f%e8%bf%b0" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Flatpak 安装的LibreOffice在暗色主题下，将UI调整选项卡工具栏模式，选项卡工具栏显示异常（出现蓝色或者其他颜色的空行）。&lt;/p&gt;
+&lt;h3 data-hextra-search-id="解决方案"&gt;解决方案&lt;span class="hx:absolute hx:-mt-20" id="解决方案"&gt;&lt;/span&gt;
+&lt;a href="#%e8%a7%a3%e5%86%b3%e6%96%b9%e6%a1%88" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;问题是在LibreOffice 26.8 的新特性：Notebookbar 背景按模块硬编码上色（Writer 蓝、Calc 绿……），默认混合透明度 150，在暗色主题下产生“标签菜单与按钮栏之间的蓝色空行”。修复方法：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;org.openoffice.Office.Common/Misc/NotebookbarColorTransparency = 255（完全用主题背景色，即灰；0=纯模块色）&lt;/li&gt;
+&lt;li&gt;工具→选项→LibreOffice→高级→打开专家配置 里搜索 NotebookbarColorTransparency，想要中间效果可调 0–255 之间&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 data-hextra-search-id="问题二"&gt;问题二&lt;span class="hx:absolute hx:-mt-20" id="问题二"&gt;&lt;/span&gt;
+&lt;a href="#%e9%97%ae%e9%a2%98%e4%ba%8c" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id="问题描述-1"&gt;问题描述&lt;span class="hx:absolute hx:-mt-20" id="问题描述-1"&gt;&lt;/span&gt;
+&lt;a href="#%e9%97%ae%e9%a2%98%e6%8f%8f%e8%bf%b0-1" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;OS切换成中文以后，LibreOffice的UI仍然显示英文，且无法修改成中文；&lt;/p&gt;
+&lt;h3 data-hextra-search-id="解决方案-1"&gt;解决方案&lt;span class="hx:absolute hx:-mt-20" id="解决方案-1"&gt;&lt;/span&gt;
+&lt;a href="#%e8%a7%a3%e5%86%b3%e6%96%b9%e6%a1%88-1" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;为flatpak 设置中文语言要求&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;flatpak config --set extra-languages &lt;span class="s2"&gt;&amp;#34;zh_CN&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;flatpak update&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="复制代码"
+aria-label="复制代码"
+data-copied-label="已复制！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;</description></item></channel></rss>
