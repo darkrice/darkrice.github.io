@@ -1,0 +1,135 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>觅巷寻踪 – 云计算</title><link>https://mixiang.tech/categories/%E4%BA%91%E8%AE%A1%E7%AE%97/</link><description>Recent content in 云计算 on 觅巷寻踪</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sat, 12 Apr 2025 23:50:19 +0000</lastBuildDate><atom:link href="https://mixiang.tech/categories/%E4%BA%91%E8%AE%A1%E7%AE%97/index.xml" rel="self" type="application/rss+xml"/><item><title>云计算中VM资源利用率和宿主机资源利用率之间的关系</title><link>https://mixiang.tech/posts/2025/2025-04-12-23/</link><pubDate>Sat, 12 Apr 2025 23:50:19 +0000</pubDate><guid>https://mixiang.tech/posts/2025/2025-04-12-23/</guid><description>
+&lt;h2 data-hextra-search-id="资源分配模型"&gt;资源分配模型&lt;span class="hx:absolute hx:-mt-20" id="资源分配模型"&gt;&lt;/span&gt;
+&lt;a href="#%e8%b5%84%e6%ba%90%e5%88%86%e9%85%8d%e6%a8%a1%e5%9e%8b" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;虚拟机利用率：指分配给VM的CPU、内存、磁盘I/O等资源被实际使用的百分比。&lt;/li&gt;
+&lt;li&gt;宿主机利用率：宿主机物理资源被所有运行中VM实际消耗的总和。&lt;/li&gt;
+&lt;li&gt;关系公式（简化为CPU场景）：&lt;/li&gt;
+&lt;/ol&gt;
+&lt;span class="katex-display"&gt;&lt;span class="katex"&gt;&lt;span class="katex-mathml"&gt;&lt;math xmlns="http://www.w3.org/1998/Math/MathML" display="block"&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mtext&gt;Host利用率&lt;/mtext&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;munderover&gt;&lt;mo&gt;∑&lt;/mo&gt;&lt;mrow&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/munderover&gt;&lt;mrow&gt;&lt;mo fence="true"&gt;(&lt;/mo&gt;&lt;msub&gt;&lt;mtext&gt;VM&lt;/mtext&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;/msub&gt;&lt;mtext&gt;利用率&lt;/mtext&gt;&lt;mo&gt;×&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mtext&gt;vM&lt;/mtext&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;/msub&gt;&lt;mtext&gt;分配量&lt;/mtext&gt;&lt;/mrow&gt;&lt;mtext&gt;Host总资源&lt;/mtext&gt;&lt;/mfrac&gt;&lt;mo fence="true"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;annotation encoding="application/x-tex"&gt;
+\text{Host利用率} = \sum_{i=1}^{n}\left(\text{VM}_i \text{利用率} \times \frac{\text{vM}_i \text{分配量} }{\text{Host总资源}} \right)
+&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class="katex-html" aria-hidden="true"&gt;&lt;span class="katex-base"&gt;&lt;span class="katex-strut" style="height:0.6833em;"&gt;&lt;/span&gt;&lt;span class="mord text"&gt;&lt;span class="mord"&gt;Host&lt;/span&gt;&lt;span class="mord cjk_fallback"&gt;利用率&lt;/span&gt;&lt;/span&gt;&lt;span class="mspace" style="margin-right:0.2778em;"&gt;&lt;/span&gt;&lt;span class="mrel"&gt;=&lt;/span&gt;&lt;span class="mspace" style="margin-right:0.2778em;"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="katex-base"&gt;&lt;span class="katex-strut" style="height:2.9291em;vertical-align:-1.2777em;"&gt;&lt;/span&gt;&lt;span class="mop op-limits"&gt;&lt;span class="vlist-t vlist-t2"&gt;&lt;span class="vlist-r"&gt;&lt;span class="vlist" style="height:1.6514em;"&gt;&lt;span style="top:-1.8723em;margin-left:0em;"&gt;&lt;span class="pstrut" style="height:3.05em;"&gt;&lt;/span&gt;&lt;span class="katex-sizing reset-size6 size3 mtight"&gt;&lt;span class="mord mtight"&gt;&lt;span class="mord mathnormal mtight"&gt;i&lt;/span&gt;&lt;span class="mrel mtight"&gt;=&lt;/span&gt;&lt;span class="mord mtight"&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="top:-3.05em;"&gt;&lt;span class="pstrut" style="height:3.05em;"&gt;&lt;/span&gt;&lt;span&gt;&lt;span class="mop op-symbol large-op"&gt;∑&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="top:-4.3em;margin-left:0em;"&gt;&lt;span class="pstrut" style="height:3.05em;"&gt;&lt;/span&gt;&lt;span class="katex-sizing reset-size6 size3 mtight"&gt;&lt;span class="mord mtight"&gt;&lt;span class="mord mathnormal mtight"&gt;n&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="vlist-s"&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class="vlist-r"&gt;&lt;span class="vlist" style="height:1.2777em;"&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="mspace" style="margin-right:0.1667em;"&gt;&lt;/span&gt;&lt;span class="minner"&gt;&lt;span class="mopen delimcenter" style="top:0em;"&gt;&lt;span class="delimsizing size3"&gt;(&lt;/span&gt;&lt;/span&gt;&lt;span class="mord"&gt;&lt;span class="mord text"&gt;&lt;span class="mord"&gt;VM&lt;/span&gt;&lt;/span&gt;&lt;span class="msupsub"&gt;&lt;span class="vlist-t vlist-t2"&gt;&lt;span class="vlist-r"&gt;&lt;span class="vlist" style="height:0.3117em;"&gt;&lt;span style="top:-2.55em;margin-right:0.05em;"&gt;&lt;span class="pstrut" style="height:2.7em;"&gt;&lt;/span&gt;&lt;span class="katex-sizing reset-size6 size3 mtight"&gt;&lt;span class="mord mathnormal mtight"&gt;i&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="vlist-s"&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class="vlist-r"&gt;&lt;span class="vlist" style="height:0.15em;"&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="mord text"&gt;&lt;span class="mord cjk_fallback"&gt;利用率&lt;/span&gt;&lt;/span&gt;&lt;span class="mspace" style="margin-right:0.2222em;"&gt;&lt;/span&gt;&lt;span class="mbin"&gt;×&lt;/span&gt;&lt;span class="mspace" style="margin-right:0.2222em;"&gt;&lt;/span&gt;&lt;span class="mord"&gt;&lt;span class="mopen nulldelimiter"&gt;&lt;/span&gt;&lt;span class="mfrac"&gt;&lt;span class="vlist-t vlist-t2"&gt;&lt;span class="vlist-r"&gt;&lt;span class="vlist" style="height:1.3603em;"&gt;&lt;span style="top:-2.314em;"&gt;&lt;span class="pstrut" style="height:3em;"&gt;&lt;/span&gt;&lt;span class="mord"&gt;&lt;span class="mord text"&gt;&lt;span class="mord"&gt;Host&lt;/span&gt;&lt;span class="mord cjk_fallback"&gt;总资源&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="top:-3.23em;"&gt;&lt;span class="pstrut" style="height:3em;"&gt;&lt;/span&gt;&lt;span class="frac-line" style="border-bottom-width:0.04em;"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="top:-3.677em;"&gt;&lt;span class="pstrut" style="height:3em;"&gt;&lt;/span&gt;&lt;span class="mord"&gt;&lt;span class="mord"&gt;&lt;span class="mord text"&gt;&lt;span class="mord"&gt;vM&lt;/span&gt;&lt;/span&gt;&lt;span class="msupsub"&gt;&lt;span class="vlist-t vlist-t2"&gt;&lt;span class="vlist-r"&gt;&lt;span class="vlist" style="height:0.3117em;"&gt;&lt;span style="top:-2.55em;margin-right:0.05em;"&gt;&lt;span class="pstrut" style="height:2.7em;"&gt;&lt;/span&gt;&lt;span class="katex-sizing reset-size6 size3 mtight"&gt;&lt;span class="mord mathnormal mtight"&gt;i&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="vlist-s"&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class="vlist-r"&gt;&lt;span class="vlist" style="height:0.15em;"&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="mord text"&gt;&lt;span class="mord cjk_fallback"&gt;分配量&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="vlist-s"&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class="vlist-r"&gt;&lt;span class="vlist" style="height:0.686em;"&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="mclose nulldelimiter"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="mclose delimcenter" style="top:0em;"&gt;&lt;span class="delimsizing size3"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;div
+data-alert="tip" class="hextra-alert"
+&gt;
+&lt;p class="hextra-alert-title"&gt;&lt;svg height=16px class="hextra-alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/&gt;&lt;/svg&gt;&lt;span class="hextra-alert-title-text"&gt;Tip&lt;/span&gt;
+&lt;/p&gt;
+&lt;div class="hextra-alert-content"&gt;&lt;p&gt;假设宿主机有16个物理CPU核心和64GB内存：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;静态分配：若为4个VM各分配4核+16GB，则宿主机利用率上限为：&lt;/li&gt;
+&lt;li&gt;CPU利用率 = Σ（VM实际使用CPU时间） / 宿主机总CPU时间&lt;/li&gt;
+&lt;li&gt;内存利用率 = Σ（VM实际使用内存） / 64GB&lt;/li&gt;
+&lt;li&gt;动态超售：若超售50%（分配24核+96GB），实际利用率可能超过100%，但需依赖调度算法避免性能下降。&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- more --&gt;
+&lt;h2 data-hextra-search-id="关键影响因素"&gt;关键影响因素&lt;span class="hx:absolute hx:-mt-20" id="关键影响因素"&gt;&lt;/span&gt;
+&lt;a href="#%e5%85%b3%e9%94%ae%e5%bd%b1%e5%93%8d%e5%9b%a0%e7%b4%a0" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;资源超分（Overcommitment）&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;场景：当宿主机分配的虚拟资源（如vCPU、内存）总和超过物理资源时，可能提高宿主机利用率，但会引入资源争用风险。&lt;/li&gt;
+&lt;li&gt;权衡：
+&lt;ul&gt;
+&lt;li&gt;高VM利用率 -&amp;gt; 宿主机利用率提升，但VM可能因资源不足出现性能抖动。&lt;/li&gt;
+&lt;li&gt;低VM利用率 -&amp;gt; 宿主机资源浪费，但VM稳定性更高。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;资源隔离技术&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;CPU调度：通过份额（Shares）、限制（Limits）和预留（Reservations）控制VM的优先级和资源上限。示例：若VM设置CPU Limit为2核，即使宿主机有空闲资源，VM也无法突破该限制。&lt;/li&gt;
+&lt;li&gt;内存Ballooning/KSM：动态调整VM内存占用以优化宿主机利用率，但可能增加延迟。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;负载均衡与碎片化&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;动态迁移（Live Migration）：将VM在宿主机间迁移以消除资源碎片，提高宿主机利用率。&lt;/li&gt;
+&lt;li&gt;反亲和性策略：避免高负载VM集中于同一宿主机，降低资源争用概率。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 data-hextra-search-id="典型场景对比"&gt;典型场景对比&lt;span class="hx:absolute hx:-mt-20" id="典型场景对比"&gt;&lt;/span&gt;
+&lt;a href="#%e5%85%b8%e5%9e%8b%e5%9c%ba%e6%99%af%e5%af%b9%e6%af%94" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;场景&lt;/th&gt;
+&lt;th&gt;VM利用率&lt;/th&gt;
+&lt;th&gt;Host利用率&lt;/th&gt;
+&lt;th&gt;潜在问题&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;所有VM低负载&lt;/td&gt;
+&lt;td&gt;低&lt;/td&gt;
+&lt;td&gt;低&lt;/td&gt;
+&lt;td&gt;宿主机资源闲置，成本浪费&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;VM负载均衡&lt;/td&gt;
+&lt;td&gt;高且分布均匀&lt;/td&gt;
+&lt;td&gt;高&lt;/td&gt;
+&lt;td&gt;理想状态，资源利用率最大化&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;部分VM负载高&lt;/td&gt;
+&lt;td&gt;部分高，部分低&lt;/td&gt;
+&lt;td&gt;中等或略高&lt;/td&gt;
+&lt;td&gt;可能引发资源争用（如CPU争抢）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;超售过度&lt;/td&gt;
+&lt;td&gt;高（实际性能可能下降）&lt;/td&gt;
+&lt;td&gt;接近100%或更高&lt;/td&gt;
+&lt;td&gt;性能瓶颈，服务质量（QoS）下降&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 data-hextra-search-id="总结"&gt;总结&lt;span class="hx:absolute hx:-mt-20" id="总结"&gt;&lt;/span&gt;
+&lt;a href="#%e6%80%bb%e7%bb%93" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;虚拟机资源利用率直接影响宿主机的整体效率，但需平衡超售收益与性能风险。优化的核心在于动态调度、资源隔离和精细化监控，以实现高利用率与稳定服务质量的共存。&lt;/p&gt;
+&lt;h2 data-hextra-search-id="说明"&gt;说明&lt;span class="hx:absolute hx:-mt-20" id="说明"&gt;&lt;/span&gt;
+&lt;a href="#%e8%af%b4%e6%98%8e" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;本文主体内容由DeepSeek R1生成，作者只是做了检查及适当格式调整。&lt;/p&gt;</description></item><item><title>公有云厂家的混合云产品</title><link>https://mixiang.tech/posts/2020/2020-07-12-08/</link><pubDate>Sun, 12 Jul 2020 08:54:34 +0000</pubDate><guid>https://mixiang.tech/posts/2020/2020-07-12-08/</guid><description>
+&lt;p&gt;2017年以前公有云厂家和私有厂家是半推半就的竞争关系。每家云厂商根据自己的业务强项推出了不同对混合云产品，业界对混合云对定位也不统一。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;AWS
+&lt;ul&gt;
+&lt;li&gt;AWS认知的混合云是基础设施对混合云，逐步到服务级对混合云部署；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Azure
+&lt;ul&gt;
+&lt;li&gt;Azure认知的混合云是Azure Stack + Azure对组合，混合云是Azure在客户机房对延伸；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Google
+&lt;ul&gt;
+&lt;li&gt;Google认知对混合云就是基于容器的Anthos，通过容器实现基础设施级应用部署混合云；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;VMware
+&lt;ul&gt;
+&lt;li&gt;放弃公有云市场，发挥自身SDDC优势，拥抱公有云厂商的基础设施，和公有云厂商形成了优势互补，另一方面积极补齐私有云侧容器能力；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://mixiang.tech/posts/2020/2020-07-12-08/2020-07-12-19-55-55.png" alt="‘混合云产品’" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;2019年Google收购CloudSimple并于2020年5月推出基于CloudSimple的Google VMware Engine，Azure也和VMware达成和解于2020年5月推出了由Azure自研的Azure VMware Solution；公有云厂商对混合云战略逐步清晰。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;AWS
+&lt;ul&gt;
+&lt;li&gt;基础设施的+服务混合部署：加速outposts对进度，逐步将高级服务能力下移到outposts；继续和VMware合作，推出基于EBS对裸金属实例；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Azure
+&lt;ul&gt;
+&lt;li&gt;和VMware和解、IaaS基础设施由vMware解决方法完成，Azure Stack无重大更新；&lt;strong&gt;聚焦PaaS&lt;/strong&gt;，通过Azure Arc 和App 服务组合打造应用混合部署能力；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Google
+&lt;ul&gt;
+&lt;li&gt;推出 Google VMware Engine补齐IaaS混合云能力；和Anthos组合成IaaS+PaaS完整对混合云解决方案。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>
