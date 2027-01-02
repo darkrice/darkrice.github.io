@@ -1,0 +1,37 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>觅巷寻踪 – Skill</title><link>https://mixiang.tech/tags/skill/</link><description>Recent content in Skill on 觅巷寻踪</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Tue, 20 Oct 2026 17:18:15 +0000</lastBuildDate><atom:link href="https://mixiang.tech/tags/skill/index.xml" rel="self" type="application/rss+xml"/><item><title>使用http ppt skill生成演示文稿</title><link>https://mixiang.tech/posts/2026-10-20-17/</link><pubDate>Tue, 20 Oct 2026 17:18:15 +0000</pubDate><guid>https://mixiang.tech/posts/2026-10-20-17/</guid><description>
+&lt;h2 data-hextra-search-id="安装skill"&gt;安装Skill&lt;span class="hx:absolute hx:-mt-20" id="安装skill"&gt;&lt;/span&gt;
+&lt;a href="#%e5%ae%89%e8%a3%85skill" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在你常用工具中输入”安装html ppt skill ，参考链接：&lt;a href="https://github.com/lewislulu/html-ppt-skill%e2%80%9c" target="_blank" rel="noopener"&gt;https://github.com/lewislulu/html-ppt-skill“&lt;/a&gt;&lt;/p&gt;
+&lt;h2 data-hextra-search-id="生成演示文稿"&gt;生成演示文稿&lt;span class="hx:absolute hx:-mt-20" id="生成演示文稿"&gt;&lt;/span&gt;
+&lt;a href="#%e7%94%9f%e6%88%90%e6%bc%94%e7%a4%ba%e6%96%87%e7%a8%bf" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在文件的工作目录下，使用以下提示词生成演示文稿&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;根据xxx文件，使用html ppt skill生成一个xxx类型演示文稿。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;## 要求：
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;1. 同时提供深色（xxx主题名称）和深色（xxx主题名称）主题
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;2. 将生成的或依赖的本地css/图片/js等文件复制和html文件同级目录下`./assets `目录下
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;3. 屏幕比例要求16:10，分辨率不低于1920×1200
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;4. 提供演讲者视图，提供简版提示词
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;5. 演示文稿提供如下功能及按键：
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| 按键 | 功能 |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--------------|---------------------------------------------------------|
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| `← →` / 滑动 | 翻页 |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| `T` | 切换深色 / 浅色主题 |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| `+` / `−` | 增大 / 减小正文字号（80%–130%，`0` 复位，刷新保留） |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| `S` | 演讲者模式（当前页 / 下一页 / 提词稿 / 计时器四卡片窗口） |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| `F` | 全屏 |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| `O` | 幻灯片总览网格 |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| `N` | 快速备注抽屉 |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| `#/N` | URL 深链到第 N 页 |&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="复制代码"
+aria-label="复制代码"
+data-copied-label="已复制！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;</description></item></channel></rss>

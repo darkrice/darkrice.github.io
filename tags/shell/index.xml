@@ -1,0 +1,46 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>觅巷寻踪 – Shell</title><link>https://mixiang.tech/tags/shell/</link><description>Recent content in Shell on 觅巷寻踪</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sun, 31 Aug 2025 11:15:02 +0000</lastBuildDate><atom:link href="https://mixiang.tech/tags/shell/index.xml" rel="self" type="application/rss+xml"/><item><title>Linux 文件权限简记</title><link>https://mixiang.tech/posts/2025/2025-08-31-19/</link><pubDate>Sun, 31 Aug 2025 11:15:02 +0000</pubDate><guid>https://mixiang.tech/posts/2025/2025-08-31-19/</guid><description>
+&lt;h2 data-hextra-search-id="数字权限使用格式"&gt;数字权限使用格式&lt;span class="hx:absolute hx:-mt-20" id="数字权限使用格式"&gt;&lt;/span&gt;
+&lt;a href="#%e6%95%b0%e5%ad%97%e6%9d%83%e9%99%90%e4%bd%bf%e7%94%a8%e6%a0%bc%e5%bc%8f" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在这种使用方式中，首先我们需要了解数字如何表示权限。 首先，我们规定 数字 4 、2 和 1表示读、写、执行权限，即 r=4，w=2，x=1 。此时其他的权限组合也可以用其他的八进制数字表示出来，&lt;/p&gt;
+&lt;p&gt;如：&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;pre&gt;&lt;code&gt;rwx = 4 &amp;#43; 2 &amp;#43; 1 = 7
+rw = 4 &amp;#43; 2 = 6
+rx = 4 &amp;#43;1 = 5&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="复制代码"
+aria-label="复制代码"
+data-copied-label="已复制！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;即：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;若要同时设置 rwx （可读写运行） 权限则将该权限位 设置 为 4 + 2 + 1 = 7&lt;/li&gt;
+&lt;li&gt;若要同时设置 rw- （可读写不可运行）权限则将该权限位 设置 为 4 + 2 = 6&lt;/li&gt;
+&lt;li&gt;若要同时设置 r-x （可读可运行不可写）权限则将该权限位 设置 为 4 +1 = 5&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;命令格式&lt;code&gt; chmod [可选项] &amp;lt;mode&amp;gt; &amp;lt;file…&amp;gt;&lt;/code&gt;&lt;/p&gt;</description></item><item><title>Linux下如何修改分区Label</title><link>https://mixiang.tech/posts/2025/2025-08-25-23/</link><pubDate>Sun, 24 Aug 2025 21:56:02 +0000</pubDate><guid>https://mixiang.tech/posts/2025/2025-08-25-23/</guid><description>
+&lt;h2 data-hextra-search-id="如何修改linux分区标签label"&gt;如何修改Linux分区标签Label&lt;span class="hx:absolute hx:-mt-20" id="如何修改linux分区标签label"&gt;&lt;/span&gt;
+&lt;a href="#%e5%a6%82%e4%bd%95%e4%bf%ae%e6%94%b9linux%e5%88%86%e5%8c%ba%e6%a0%87%e7%ad%belabel" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;安装系统时如果没有为分区打标签，正常启动启动后不同文件管理器会显示对分区显示不同的名称。有的文件管理器会隐藏系统分区，显示其他分区类型（同一类分区类型特别容易误操作）。因此可以根据自己分区用途来设定不同的分区标签。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;查询系统分区情况
+&lt;code&gt;lsblk -o name,mountpoint,label,size,uuid&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;修改ntfs分区标签&lt;/p&gt;
+&lt;p&gt;需要先安装ntfs3g软件，再通过ntfslabel命令修改；&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;修改btrfs分区标签
+&lt;code&gt;sudo btrfs filesystem label / NixOS&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;修改ext3/ext4分区标签
+&lt;code&gt;e2label device newlabel&lt;/code&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>
